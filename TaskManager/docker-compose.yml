@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: taskmanager-db
+    restart: always
+    environment:
+      POSTGRES_USER: joaotorre            # O teu utilizador da BD
+      POSTGRES_PASSWORD: Password123! # A tua password da BD
+      POSTGRES_DB: taskmanager_db    # O nome da base de dados que ele vai criar
+    ports:
+      - "5433:5432"                  # Expõe a porta para o teu PC (e para o Spring Boot)
